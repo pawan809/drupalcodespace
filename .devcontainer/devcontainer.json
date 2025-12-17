@@ -1,8 +1,13 @@
 {
     "image": "mcr.microsoft.com/devcontainers/universal:2",
     "features": {
-        "ghcr.io/ddev/ddev/install-ddev:latest": {}
+        "ghcr.io/ddev/ddev/install-ddev:latest": {},
+        "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}
     },
+    "runArgs": [
+        "-v",
+        "/var/run/docker.sock:/var/run/docker.sock"
+    ],
     "portsAttributes": {
         "3306": {
             "label": "database"
@@ -17,5 +22,6 @@
             "label": "web https"
         }
     },
-    "postCreateCommand": "bash .devcontainer/setup_project.sh"
+    "postCreateCommand": "bash .devcontainer/setup_project.sh",
+    "remoteUser": "vscode"
 }
